@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  /* ===== Marca Dental Brooklin (paleta aprovada) ===== */
+  --color-ink: #071a33;          /* navy — cor principal (texto, seções escuras, títulos) */
+  --color-ink-soft: #3a4a60;     /* navy suavizado p/ parágrafos */
+  --color-cream: #fbfbf7;        /* fundo creme do template */
+  --color-azul: #b9d2e6;         /* acento azul sereno (pílulas, chips, cards) */
+  --color-azul-soft: #cfe2f0;    /* azul mais claro */
+  --color-gold: #e0a526;         /* botões (CTA) */
+  --color-gold-dark: #c98f18;    /* hover do botão */
+  --color-line: rgba(7, 26, 51, 0.12);
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Bricolage Grotesque", sans-serif;
+
+  --radius-pill: 100px;
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+/* marquee infinito (faixa do topo e tickers) */
+@keyframes brk-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.brk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brk-marquee 30s linear infinite;
+}
+
+/* entrada suave (recria o "appear" do Framer) */
+@keyframes brk-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+.brk-rise { animation: brk-rise 0.7s cubic-bezier(0.2, 0.65, 0.25, 1) both; }
